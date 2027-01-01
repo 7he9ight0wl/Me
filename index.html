@@ -1318,9 +1318,203 @@
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
+
+  /* === SECRET IDENTITY BUTTON & ECLIPSE OVERLAY === */
+  .secret-identity-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(11, 13, 16, 0.06);
+    border: 1px solid rgba(11, 13, 16, 0.18);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+  .secret-identity-btn .si-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #f5c518;
+    box-shadow: 0 0 8px rgba(245, 197, 24, 0.75);
+    animation: siPulse 2.4s ease-in-out infinite;
+  }
+  .secret-identity-btn:hover {
+    background: #0b0d10;
+    color: #f5c518;
+    border-color: #f5c518;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(245, 197, 24, 0.22);
+  }
+  @keyframes siPulse {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+  #eclipseOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at center, rgba(245, 197, 24, 0.28) 0%, rgba(11, 13, 16, 0.92) 55%, #07090d 100%);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #eclipseOverlay.flash { opacity: 1; }
+
+  /* === SMOOTH THEME TRANSITIONS === */
+  body, nav, .project-card, .skill-card, .timeline-item, .edu-card, .contact-form, .stats-bar {
+    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  /* === GRID BALANCE (eliminates orphan cards in both themes) === */
+  @media (min-width: 769px) {
+    .projects-grid > .project-card:last-child {
+      grid-column: 1 / -1;
+    }
+    .skills-grid-html > .skill-card:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* === NIGHT OWL SECRET IDENTITY (BLACK & YELLOW) === */
+  html[data-theme="night-owl"] {
+    --bg: #080a0d;
+    --surface: #10141c;
+    --surface2: #161b24;
+    --border: #3a3010;
+    --text: #f3f4f6;
+    --muted: #b0b7c3;
+    --accent: #f5c518;
+    --accent2: #ffd94a;
+    --accent3: #eab308;
+    --glow-purple: rgba(245, 197, 24, 0.28);
+    --glow-cyan: rgba(250, 204, 21, 0.20);
+  }
+  html[data-theme="night-owl"] nav {
+    background: rgba(8, 10, 13, 0.80);
+    border-bottom-color: rgba(245, 197, 24, 0.14);
+  }
+  html[data-theme="night-owl"] nav.scrolled {
+    background: rgba(8, 10, 13, 0.96);
+    border-bottom-color: rgba(245, 197, 24, 0.28);
+  }
+  html[data-theme="night-owl"] .nav-links a:hover {
+    background: rgba(245, 197, 24, 0.10);
+    color: #f5c518;
+  }
+  html[data-theme="night-owl"] .nav-cta {
+    background: linear-gradient(135deg, #f5c518, #eab308) !important;
+    color: #080a0d !important;
+    box-shadow: 0 4px 20px rgba(245, 197, 24, 0.28);
+  }
+  html[data-theme="night-owl"] .secret-identity-btn {
+    background: rgba(245, 197, 24, 0.12);
+    border-color: #f5c518;
+    color: #f5c518;
+    box-shadow: 0 0 18px rgba(245, 197, 24, 0.18);
+  }
+  html[data-theme="night-owl"] .secret-identity-btn:hover {
+    background: #f5c518;
+    color: #080a0d;
+  }
+  html[data-theme="night-owl"] .btn-primary {
+    background: linear-gradient(135deg, #f5c518, #eab308);
+    color: #080a0d;
+    box-shadow: 0 8px 30px rgba(245, 197, 24, 0.28);
+  }
+  html[data-theme="night-owl"] .btn-ghost {
+    border-color: rgba(245, 197, 24, 0.35);
+    color: #f5c518;
+  }
+  html[data-theme="night-owl"] .btn-ghost:hover {
+    background: rgba(245, 197, 24, 0.10);
+  }
+  html[data-theme="night-owl"] .hero-badge {
+    background: rgba(245, 197, 24, 0.08);
+    border-color: rgba(245, 197, 24, 0.30);
+    color: #f5c518;
+  }
+  html[data-theme="night-owl"] .stats-bar {
+    background: rgba(16, 20, 28, 0.78);
+    border-color: rgba(245, 197, 24, 0.20);
+  }
+  html[data-theme="night-owl"] .showcase-title span:first-child {
+    -webkit-text-fill-color: #f3f4f6 !important;
+    background: linear-gradient(to bottom, transparent 55%, rgba(245, 197, 24, 0.35) 55%) !important;
+  }
+  html[data-theme="night-owl"] .project-card {
+    background: rgba(16, 20, 28, 0.92);
+    border-color: rgba(245, 197, 24, 0.16);
+  }
+  html[data-theme="night-owl"] .project-card:hover {
+    border-color: rgba(245, 197, 24, 0.55);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(245, 197, 24, 0.12);
+  }
+  html[data-theme="night-owl"] .project-tag {
+    background: rgba(245, 197, 24, 0.08);
+    border-color: rgba(245, 197, 24, 0.22);
+    color: #ffd94a;
+  }
+  html[data-theme="night-owl"] .project-icon.purple,
+  html[data-theme="night-owl"] .project-icon.cyan,
+  html[data-theme="night-owl"] .project-icon.pink {
+    background: rgba(245, 197, 24, 0.12);
+    color: #f5c518;
+  }
+  html[data-theme="night-owl"] .mern-link {
+    background: rgba(245, 197, 24, 0.10);
+    border-color: rgba(245, 197, 24, 0.28);
+    color: #f5c518;
+  }
+  html[data-theme="night-owl"] .skill-card {
+    background: rgba(16, 20, 28, 0.88);
+    border-color: rgba(245, 197, 24, 0.16);
+  }
+  html[data-theme="night-owl"] .skill-card:hover {
+    border-color: rgba(245, 197, 24, 0.50);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(245, 197, 24, 0.12);
+  }
+  html[data-theme="night-owl"] .skill-icon {
+    background: rgba(245, 197, 24, 0.05);
+    border-color: rgba(245, 197, 24, 0.14);
+  }
+  html[data-theme="night-owl"] .skill-icon:hover {
+    background: rgba(245, 197, 24, 0.12);
+    border-color: rgba(245, 197, 24, 0.48);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 197, 24, 0.18);
+  }
+  html[data-theme="night-owl"] .timeline-item,
+  html[data-theme="night-owl"] .edu-card,
+  html[data-theme="night-owl"] .contact-form,
+  html[data-theme="night-owl"] .form-input,
+  html[data-theme="night-owl"] .form-textarea,
+  html[data-theme="night-owl"] .social-link {
+    background: rgba(16, 20, 28, 0.90);
+    border-color: rgba(245, 197, 24, 0.18);
+    color: #f3f4f6;
+  }
+  html[data-theme="night-owl"] .form-submit {
+    background: linear-gradient(135deg, #f5c518, #eab308);
+    color: #080a0d;
+  }
+  html[data-theme="night-owl"] .cursor-glow {
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.16) 0%, transparent 70%);
+  }
+  html[data-theme="night-owl"] footer {
+    border-top-color: rgba(245, 197, 24, 0.18);
+  }
+  @media (max-width: 768px) {
+    .secret-identity-btn { padding: 6px 10px; font-size: 10.5px; }
+  }
 </style>
 </head>
 <body>
+<div id="eclipseOverlay"></div>
 
 <!-- Loading Screen -->
 <div class="loader" id="loader">
@@ -1343,6 +1537,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+    <li><button type="button" id="secretIdentityBtn" class="secret-identity-btn" aria-label="Toggle Secret Identity Theme"><span class="si-dot"></span><span id="siLabel">Secret Identity</span></button></li>
   </ul>
 </nav>
 
@@ -2518,6 +2713,108 @@ if (contactForm) {
     }
   });
 }
+</script>
+<script>
+// ============================================
+// SECRET IDENTITY — THE NIGHT OWL TOGGLE
+// ============================================
+(function() {
+  const OWL_AVATAR = 'https://raw.githubusercontent.com/7he9ight0wl/7he9ight0wl/main/assets/knight-owl-logo.png';
+  const btn = document.getElementById('secretIdentityBtn');
+  const label = document.getElementById('siLabel');
+  const overlay = document.getElementById('eclipseOverlay');
+  const navLogo = document.querySelector('.nav-logo');
+  const heroLine1 = document.querySelector('.hero h1 .line1');
+  const heroLine2 = document.querySelector('.hero h1 .line2');
+  const heroSub = document.querySelector('.hero-sub');
+  const profileImg = document.querySelector('.profile-img img');
+  const badgeText = document.querySelector('.hero-badge');
+  const origPhoto = profileImg ? profileImg.src : '';
+  const origSub = heroSub ? heroSub.textContent : '';
+  const origL1 = heroLine1 ? heroLine1.textContent : '';
+  const origL2 = heroLine2 ? heroLine2.textContent : '';
+
+  function syncThreeColors(isOwl) {
+    try {
+      if (typeof materials !== 'undefined' && Array.isArray(materials)) {
+        const pal = isOwl ? [0xf5c518, 0xeab308, 0x3b3110] : [0x7c5cfc, 0x00d4ff, 0xff6b9d];
+        materials.forEach((m, i) => { if (m && m.color) { m.color.setHex(pal[i % pal.length]); if (m.emissive) m.emissive.setHex(pal[i % pal.length]); } });
+      }
+      if (typeof wireMat !== 'undefined' && wireMat.color) wireMat.color.setHex(isOwl ? 0xf5c518 : 0x7c5cfc);
+      if (typeof wireMat2 !== 'undefined' && wireMat2.color) wireMat2.color.setHex(isOwl ? 0xeab308 : 0x00d4ff);
+      if (typeof pointLight1 !== 'undefined') pointLight1.color.setHex(isOwl ? 0xf5c518 : 0x7c5cfc);
+      if (typeof pointLight2 !== 'undefined') pointLight2.color.setHex(isOwl ? 0xfde047 : 0x00d4ff);
+      if (typeof pointLight3 !== 'undefined') pointLight3.color.setHex(isOwl ? 0xd97706 : 0xff6b9d);
+      if (typeof sLight1 !== 'undefined') sLight1.color.setHex(isOwl ? 0xf5c518 : 0x7c5cfc);
+      if (typeof sLight2 !== 'undefined') sLight2.color.setHex(isOwl ? 0xfde047 : 0x00d4ff);
+      if (typeof sLight3 !== 'undefined') sLight3.color.setHex(isOwl ? 0xd97706 : 0xff6b9d);
+      if (typeof ring1 !== 'undefined' && ring1.material) ring1.material.color.setHex(isOwl ? 0xf5c518 : 0x7c5cfc);
+      if (typeof ring2 !== 'undefined' && ring2.material) ring2.material.color.setHex(isOwl ? 0xfde047 : 0x00d4ff);
+      if (typeof bgPtsMat !== 'undefined') bgPtsMat.color.setHex(isOwl ? 0xf5c518 : 0x7c5cfc);
+      if (typeof skillMeshes !== 'undefined' && Array.isArray(skillMeshes)) {
+        const sPal = [0xf5c518, 0xeab308, 0xfde047];
+        skillMeshes.forEach((m, i) => {
+          const hex = isOwl ? sPal[i % sPal.length] : (typeof skillData !== 'undefined' && skillData[i] ? skillData[i].color : '#7c5cfc');
+          if (m && m.material) { m.material.color.set(hex); if (m.material.emissive) m.material.emissive.set(hex); }
+        });
+      }
+      if (typeof pointsGeo !== 'undefined' && pointsGeo.attributes && pointsGeo.attributes.color) {
+        const cArr = pointsGeo.attributes.color.array;
+        const pCols = isOwl ? [new THREE.Color(0xf5c518), new THREE.Color(0xfde047), new THREE.Color(0xd97706)] : [new THREE.Color(0x7c5cfc), new THREE.Color(0x00d4ff), new THREE.Color(0xff6b9d)];
+        for (let i = 0; i < cArr.length / 3; i++) {
+          const c = pCols[i % 3];
+          cArr[i * 3] = c.r; cArr[i * 3 + 1] = c.g; cArr[i * 3 + 2] = c.b;
+        }
+        pointsGeo.attributes.color.needsUpdate = true;
+      }
+    } catch (err) { /* ignore if canvas disabled */ }
+  }
+
+  function applyTheme(mode, withFlash) {
+    const isOwl = mode === 'night-owl';
+    const doSwap = () => {
+      if (isOwl) {
+        document.documentElement.setAttribute('data-theme', 'night-owl');
+        if (label) label.textContent = 'Civilian Mode';
+        if (navLogo) navLogo.textContent = '7he9ight0wl';
+        if (heroLine1) heroLine1.textContent = 'Clearing the noise';
+        if (heroLine2) heroLine2.textContent = 'when it matters.';
+        if (heroSub) heroSub.textContent = "Most teams don't have a data problem — they have a signal problem. I clear the noise, automate the boring parts, and build dashboards that actually tell the truth.";
+        if (profileImg) profileImg.src = OWL_AVATAR;
+        if (badgeText) badgeText.innerHTML = '<span class="dot" style="background:#f5c518;"></span> The Night Owl — Active';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        if (label) label.textContent = 'Secret Identity';
+        if (navLogo) navLogo.textContent = 'PradumanaMestry';
+        if (heroLine1) heroLine1.textContent = origL1;
+        if (heroLine2) heroLine2.textContent = origL2;
+        if (heroSub) heroSub.textContent = origSub;
+        if (profileImg) profileImg.src = origPhoto;
+        if (badgeText) badgeText.innerHTML = '<span class="dot"></span> Available for opportunities';
+      }
+      syncThreeColors(isOwl);
+      try { localStorage.setItem('portfolio_theme', mode); } catch (e) {}
+    };
+    if (withFlash && overlay) {
+      overlay.classList.add('flash');
+      setTimeout(() => { doSwap(); setTimeout(() => overlay.classList.remove('flash'), 220); }, 200);
+    } else {
+      doSwap();
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'night-owl' ? 'night-owl' : 'classic';
+      applyTheme(cur === 'night-owl' ? 'classic' : 'night-owl', true);
+    });
+  }
+  try {
+    if (localStorage.getItem('portfolio_theme') === 'night-owl') {
+      setTimeout(() => applyTheme('night-owl', false), 50);
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
