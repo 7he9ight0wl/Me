@@ -1508,6 +1508,39 @@
   html[data-theme="night-owl"] footer {
     border-top-color: rgba(245, 197, 24, 0.18);
   }
+  /* === POLISH FIXES: NIGHT OWL HERO, LINE2 GOLD, PANDAS ICON, NAV NOWRAP, SHOWCASE READABILITY === */
+  .nav-links a, .nav-cta { white-space: nowrap; }
+  @media (max-width: 1020px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 4px; }
+    .nav-links a { padding: 7px 10px; font-size: 12px; }
+    .nav-cta { padding: 7px 14px !important; }
+  }
+  html[data-theme="night-owl"] .hero h1 .line1 {
+    background: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+  }
+  html[data-theme="night-owl"] .hero h1 .line2 {
+    background: linear-gradient(135deg, #f5c518 0%, #fde047 50%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+  }
+  html[data-theme="night-owl"] .skill-icon[title="Pandas"] svg path {
+    fill: #f5c518 !important;
+  }
+  html[data-theme="night-owl"] .showcase-overlay {
+    text-shadow: 0 4px 28px rgba(8, 10, 13, 0.95), 0 0 18px rgba(8, 10, 13, 0.85);
+    background: radial-gradient(ellipse at center, rgba(8, 10, 13, 0.58) 0%, transparent 72%);
+    padding: 24px 36px;
+    border-radius: 20px;
+  }
+  html[data-theme="night-owl"] .secret-identity-btn .si-dot {
+    background: #f5c518;
+    box-shadow: 0 0 8px rgba(245, 197, 24, 0.9);
+  }
   @media (max-width: 768px) {
     .secret-identity-btn { padding: 6px 10px; font-size: 10.5px; }
   }
